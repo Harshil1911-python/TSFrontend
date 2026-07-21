@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — TechSerenia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>window.BACKEND_URL = "https://your-backend.onrender.com";</script>
+</head>
+<body>
+<nav id="site-nav">
+  <a href="/" class="nav-logo"><img id="nav-logo-img" src="" alt="" style="display:none;"><span id="nav-site-name">TechSerenia</span></a>
+  <ul id="nav-links" class="nav-links"></ul>
+  <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+</nav>
+<main style="padding-top:64px;">
+  <div class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div class="section-label">Insights</div>
+        <h1 class="section-title">Blog</h1>
+        <p class="section-sub">Thoughts, guides, and updates from TechSerenia.</p>
+      </div>
+      <div class="blog-grid" id="blog-grid"></div>
+    </div>
+  </div>
+</main>
+<footer id="site-footer"><div class="footer-inner"><div class="footer-bottom"><p id="footer-text"></p></div></div></footer>
+<div id="quote-modal" class="modal-overlay"><div class="modal"><button class="modal-close" id="quote-modal-close">&times;</button><h2>Request a Quote</h2><p class="sub">We will be in touch within 24 hours.</p><form id="quote-form"><div class="form-group"><label>Full name *</label><input name="name" required></div><div class="form-group"><label>Email *</label><input type="email" name="email" required></div><div class="form-group"><label>Message *</label><textarea name="message" required></textarea></div><button type="submit" class="form-submit">Submit</button></form></div></div>
+<div id="chatbot-widget" style="display:none;"><div id="chatbot-window"><div id="chatbot-header"><div class="chatbot-header-info"><div class="chatbot-dot"></div><div><h4 id="chatbot-name">Henosis</h4><span>Online</span></div></div><button id="chatbot-close">&times;</button></div><div id="chatbot-messages"><div class="chat-msg bot" id="chatbot-welcome-msg">Hello!</div></div><div id="chatbot-input-area"><input type="text" id="chatbot-input"><button id="chatbot-send">Send</button></div></div><button id="chatbot-toggle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button></div>
+<script src="/assets/main.js"></script>
+<script>
+const API2 = window.BACKEND_URL;
+async function loadBlog() {
+  const [blogs, s, pages, navLinks] = await Promise.all([
+    fetch(API2+"/api/public/blogs").then(r=>r.json()),
+    fetch(API2+"/api/public/settings").then(r=>r.json()),
+    fetch(API2+"/api/public/pages").then(r=>r.json()),
+    fetch(API2+"/api/public/nav-links").then(r=>r.json()),
+  ]);
+  applySettings(s);
+  buildNav(pages, navLinks, s);
+  const grid = document.getElementById("blog-grid");
+  if (!blogs || !blogs.length) { grid.innerHTML='<p class="empty-state">No posts yet.</p>'; return; }
+  grid.innerHTML = blogs.map(b=>`
+    <a class="blog-card" href="/blog-post.html?slug=${b.slug}">
+      ${b.cover_image ? `<img class="blog-card-media" src="${API2+b.cover_image}" alt="${b.title}" loading="lazy">` : `<div class="blog-card-media"></div>`}
+      <div class="blog-card-body">
+        <div class="blog-date">${new Date(b.created_at).toLocaleDateString("en-IN",{year:"numeric",month:"long",day:"numeric"})}</div>
+        <h2 style="font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.4rem;">${b.title}</h2>
+        <p>${b.excerpt||""}</p>
+        <span class="blog-read-more">Read more &rarr;</span>
+      </div>
+    </a>
+  `).join("");
+}
+document.addEventListener("DOMContentLoaded", loadBlog);
+</script>
+</body>
+</html>

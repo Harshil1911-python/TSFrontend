@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — TechSerenia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    .post-hero { background:var(--navy); padding: 80px 2rem 64px; color:var(--white); text-align:center; }
+    .post-hero h1 { font-size:clamp(1.6rem,4vw,2.6rem); font-weight:700; max-width:800px; margin:0 auto 1rem; }
+    .post-meta { font-size:14px; color:rgba(255,255,255,0.6); }
+    .post-cover { max-width:900px; margin:0 auto -60px; padding:0 2rem; position:relative; z-index:2; }
+    .post-cover img { width:100%; border-radius:8px; }
+    .post-cover video { width:100%; border-radius:8px; }
+    .post-body { max-width:780px; margin:0 auto; padding:80px 2rem 5rem; font-size:16px; color:var(--text-dark); line-height:1.9; }
+    .post-body h2 { font-size:1.5rem; font-weight:700; color:var(--navy); margin:2rem 0 0.75rem; }
+    .post-body p { margin-bottom:1.25rem; }
+  </style>
+  <script>window.BACKEND_URL = "https://your-backend.onrender.com";</script>
+</head>
+<body>
+<nav id="site-nav"><a href="/" class="nav-logo"><img id="nav-logo-img" src="" alt="" style="display:none;"><span id="nav-site-name">TechSerenia</span></a><ul id="nav-links" class="nav-links"></ul><button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button></nav>
+<div id="post-hero" class="post-hero" style="padding-top:120px;"></div>
+<div id="post-cover" class="post-cover"></div>
+<article id="post-body" class="post-body"></article>
+<footer id="site-footer"><div class="footer-inner"><div class="footer-bottom"><p id="footer-text"></p></div></div></footer>
+<div id="chatbot-widget" style="display:none;"><div id="chatbot-window"><div id="chatbot-header"><div class="chatbot-header-info"><div class="chatbot-dot"></div><div><h4 id="chatbot-name">Henosis</h4><span>Online</span></div></div><button id="chatbot-close">&times;</button></div><div id="chatbot-messages"><div class="chat-msg bot" id="chatbot-welcome-msg">Hello!</div></div><div id="chatbot-input-area"><input type="text" id="chatbot-input"><button id="chatbot-send">Send</button></div></div><button id="chatbot-toggle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button></div>
+<script src="/assets/main.js"></script>
+<script>
+const API2 = window.BACKEND_URL;
+async function loadPost() {
+  const slug = new URLSearchParams(location.search).get("slug");
+  if (!slug) { location.href="/blog.html"; return; }
+  const [post, s, pages, navLinks] = await Promise.all([
+    fetch(API2+"/api/public/blogs/"+slug).then(r=>r.ok?r.json():null),
+    fetch(API2+"/api/public/settings").then(r=>r.json()),
+    fetch(API2+"/api/public/pages").then(r=>r.json()),
+    fetch(API2+"/api/public/nav-links").then(r=>r.json()),
+  ]);
+  applySettings(s);
+  buildNav(pages, navLinks, s);
+  if (!post) { document.getElementById("post-body").innerHTML='<p class="empty-state">Post not found.</p>'; return; }
+
+  document.title = (post.meta_title || post.title) + " — TechSerenia";
+  document.querySelector('meta[name="description"]')?.setAttribute("content", post.meta_description || post.excerpt || "");
+
+  document.getElementById("post-hero").innerHTML = `
+    <h1>${post.title}</h1>
+    <div class="post-meta">${new Date(post.created_at).toLocaleDateString("en-IN",{year:"numeric",month:"long",day:"numeric"})}</div>
+  `;
+
+  const cover = document.getElementById("post-cover");
+  if (post.cover_video) {
+    cover.innerHTML = `<video src="${API2+post.cover_video}" controls></video>`;
+  } else if (post.cover_image) {
+    cover.innerHTML = `<img src="${API2+post.cover_image}" alt="${post.title}">`;
+  }
+
+  document.getElementById("post-body").innerHTML = post.content || "";
+}
+document.addEventListener("DOMContentLoaded", loadPost);
+</script>
+</body>
+</html>

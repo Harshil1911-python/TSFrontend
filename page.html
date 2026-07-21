@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechSerenia</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+  <style>
+    .custom-page { max-width:1100px; margin:0 auto; padding:96px 2rem 4rem; }
+    .page-block { margin-bottom:2rem; }
+    .page-block-heading { font-size:1.8rem; font-weight:700; color:var(--navy); }
+    .page-block-text { font-size:15px; color:var(--grey-text); line-height:1.8; }
+    .page-block-image img { max-width:100%; border-radius:8px; }
+    .page-block-video video { width:100%; border-radius:8px; }
+    .page-block-columns { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:1.5rem; }
+    .page-block-columns .col { background:var(--grey-light); border-radius:8px; padding:1.5rem; }
+    .page-block-spacer { height:40px; }
+    .page-block-divider { border:none; border-top:1px solid var(--grey-mid); }
+    .page-block-button a { display:inline-block; background:var(--navy); color:var(--white); padding:12px 28px; border-radius:6px; font-size:15px; font-weight:600; }
+  </style>
+  <script>window.BACKEND_URL = "https://your-backend.onrender.com";</script>
+</head>
+<body>
+<nav id="site-nav"><a href="/" class="nav-logo"><img id="nav-logo-img" src="" alt="" style="display:none;"><span id="nav-site-name">TechSerenia</span></a><ul id="nav-links" class="nav-links"></ul><button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button></nav>
+<div class="custom-page" id="custom-page"></div>
+<footer id="site-footer"><div class="footer-inner"><div class="footer-bottom"><p id="footer-text"></p></div></div></footer>
+<div id="chatbot-widget" style="display:none;"><div id="chatbot-window"><div id="chatbot-header"><div class="chatbot-header-info"><div class="chatbot-dot"></div><div><h4 id="chatbot-name">Henosis</h4><span>Online</span></div></div><button id="chatbot-close">&times;</button></div><div id="chatbot-messages"><div class="chat-msg bot" id="chatbot-welcome-msg">Hello!</div></div><div id="chatbot-input-area"><input type="text" id="chatbot-input"><button id="chatbot-send">Send</button></div></div><button id="chatbot-toggle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button></div>
+<script src="/assets/main.js"></script>
+<script>
+const API2 = window.BACKEND_URL;
+function renderBlock(block) {
+  switch(block.type) {
+    case "heading": return `<div class="page-block"><h2 class="page-block-heading">${block.content||""}</h2></div>`;
+    case "text": return `<div class="page-block page-block-text">${block.content||""}</div>`;
+    case "image": return `<div class="page-block page-block-image"><img src="${API2+(block.src||"")}" alt="${block.alt||""}"></div>`;
+    case "video": return `<div class="page-block page-block-video"><video src="${API2+(block.src||"")}" controls></video></div>`;
+    case "columns": return `<div class="page-block page-block-columns">${(block.columns||[]).map(c=>`<div class="col">${c}</div>`).join("")}</div>`;
+    case "spacer": return `<div class="page-block-spacer"></div>`;
+    case "divider": return `<hr class="page-block-divider">`;
+    case "button": return `<div class="page-block page-block-button"><a href="${block.link||"#"}">${block.label||"Button"}</a></div>`;
+    default: return `<div class="page-block">${block.content||""}</div>`;
+  }
+}
+async function loadPage() {
+  const slug = new URLSearchParams(location.search).get("slug");
+  if (!slug) return;
+  const [pg, s, pages, navLinks] = await Promise.all([
+    fetch(API2+"/api/public/pages/"+slug).then(r=>r.ok?r.json():null),
+    fetch(API2+"/api/public/settings").then(r=>r.json()),
+    fetch(API2+"/api/public/pages").then(r=>r.json()),
+    fetch(API2+"/api/public/nav-links").then(r=>r.json()),
+  ]);
+  applySettings(s);
+  buildNav(pages, navLinks, s);
+  if (!pg) { document.getElementById("custom-page").innerHTML='<p class="empty-state">Page not found.</p>'; return; }
+  document.title = (pg.meta_title || pg.title) + " — TechSerenia";
+  let blocks = [];
+  try { blocks = JSON.parse(pg.content_json || "[]"); } catch(e) {}
+  document.getElementById("custom-page").innerHTML = blocks.map(renderBlock).join("") || `<h1 style="color:var(--navy)">${pg.title}</h1>`;
+}
+document.addEventListener("DOMContentLoaded", loadPage);
+</script>
+</body>
+</html>

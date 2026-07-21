@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechSerenia builds SaaS apps and websites for businesses.">
+  <meta property="og:title" content="TechSerenia">
+  <meta property="og:description" content="Building The Unexpected">
+  <meta property="og:type" content="website">
+  <title>TechSerenia — Building The Unexpected</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>
+    window.BACKEND_URL = "https://your-backend.onrender.com";
+  </script>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="site-nav" role="navigation" aria-label="Main navigation">
+  <a href="/" class="nav-logo" aria-label="TechSerenia home">
+    <img id="nav-logo-img" src="" alt="TechSerenia" style="display:none;">
+    <span id="nav-site-name">TechSerenia</span>
+  </a>
+  <ul id="nav-links" class="nav-links" role="list"></ul>
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero" aria-label="Hero">
+  <video id="hero-video" autoplay muted loop playsinline style="display:none;" aria-hidden="true"></video>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-content">
+    <h1 id="hero-title">TechSerenia</h1>
+    <p class="hero-tagline" id="hero-tagline">Building The Unexpected</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary open-quote">Get a Quote</button>
+      <a href="#portfolio" class="btn btn-outline">View Our Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section-alt" id="services" aria-labelledby="services-heading">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title" id="services-heading" id="services-title">What We Build</h2>
+      <p class="section-sub">From MVPs to enterprise platforms, we craft digital products that drive real results.</p>
+    </div>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio" aria-labelledby="portfolio-heading">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title" id="portfolio-heading">Selected Projects</h2>
+      <p class="section-sub">A look at what we have built for businesses like yours.</p>
+    </div>
+    <div class="portfolio-grid" id="portfolio-grid"></div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="section section-alt" id="clients" aria-labelledby="clients-heading">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">Trusted By</div>
+      <h2 class="section-title" id="clients-heading">Our Clients</h2>
+    </div>
+    <div class="clients-grid" id="clients-grid"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials" aria-labelledby="testimonials-heading">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">What People Say</div>
+      <h2 class="section-title" id="testimonials-heading">Client Testimonials</h2>
+    </div>
+    <div class="testimonials-grid" id="testimonials-grid"></div>
+  </div>
+</section>
+
+<!-- OWNER / TEAM -->
+<section class="section section-alt" id="about" aria-labelledby="owner-heading">
+  <div class="section-inner">
+    <div id="owner-section">
+      <div class="owner-section">
+        <div>
+          <img id="owner-img" class="owner-image" src="" alt="" style="display:none;">
+          <div id="owner-img-placeholder" class="owner-placeholder"></div>
+        </div>
+        <div class="owner-info">
+          <div class="section-label">About the Founder</div>
+          <h2 class="owner-name" id="owner-name"></h2>
+          <div class="owner-position" id="owner-position"></div>
+          <p class="owner-bio" id="owner-bio"></p>
+          <div style="margin-top:1.5rem;">
+            <button class="btn btn-primary open-quote" style="background:var(--navy);color:var(--white);">Work With Us</button>
+          </div>
+        </div>
+      </div>
+      <div class="team-grid" id="team-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section class="section" id="blog" aria-labelledby="blog-heading">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-label">Insights</div>
+      <h2 class="section-title" id="blog-heading">From the Blog</h2>
+      <p class="section-sub">Thoughts, guides, and news from the TechSerenia team.</p>
+    </div>
+    <div class="blog-grid" id="blog-preview-grid"></div>
+    <div style="margin-top:2.5rem;text-align:center;">
+      <a href="/blog.html" class="btn btn-outline" style="color:var(--navy);border-color:var(--grey-mid);">View All Posts</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip" aria-label="Contact information">
+  <div class="contact-strip-inner">
+    <div class="contact-item">
+      <span>Email</span>
+      <a id="contact-email" href="#">—</a>
+    </div>
+    <div class="contact-item">
+      <span>Phone</span>
+      <a id="contact-phone" href="#">—</a>
+    </div>
+    <div class="contact-item">
+      <span>Address</span>
+      <span id="contact-address">—</span>
+    </div>
+    <div class="contact-item">
+      <span>Ready to start?</span>
+      <button class="btn btn-primary open-quote" style="margin-top:4px;padding:10px 20px;">Get a Quote</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3 id="footer-site-name">TechSerenia</h3>
+        <p>Building The Unexpected — professional SaaS and web solutions for modern businesses.</p>
+        <div class="footer-social">
+          <a id="social-linkedin" href="#" target="_blank" aria-label="LinkedIn" style="display:none;">in</a>
+          <a id="social-twitter" href="#" target="_blank" aria-label="Twitter" style="display:none;">𝕏</a>
+          <a id="social-instagram" href="#" target="_blank" aria-label="Instagram" style="display:none;">ig</a>
+          <a id="social-github" href="#" target="_blank" aria-label="GitHub" style="display:none;">gh</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="/blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Pages</h4>
+        <ul id="footer-pages"></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p id="footer-text"></p>
+      <a href="#" class="open-quote" style="font-size:13px;color:rgba(255,255,255,0.6);">Get a Quote</a>
+    </div>
+  </div>
+</footer>
+
+<!-- QUOTE MODAL -->
+<div class="modal-overlay" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="quote-modal-title">
+  <div class="modal">
+    <button class="modal-close" id="quote-modal-close" aria-label="Close">&times;</button>
+    <h2 id="quote-modal-title">Request a Quote</h2>
+    <p class="sub">Tell us about your project and we will get back to you within 24 hours.</p>
+    <form id="quote-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="q-name">Full name *</label>
+          <input type="text" id="q-name" name="name" required placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label for="q-email">Email address *</label>
+          <input type="email" id="q-email" name="email" required placeholder="you@company.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="q-phone">Phone number</label>
+          <input type="tel" id="q-phone" name="phone" placeholder="+91 00000 00000">
+        </div>
+        <div class="form-group">
+          <label for="q-company">Company</label>
+          <input type="text" id="q-company" name="company" placeholder="Company name">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="q-service">Service required</label>
+          <select id="q-service" name="service">
+            <option value="">Select a service</option>
+            <option value="saas">SaaS Development</option>
+            <option value="web">Website / Web App</option>
+            <option value="mobile">Mobile App</option>
+            <option value="api">API Development</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="q-budget">Approximate budget</label>
+          <select id="q-budget" name="budget">
+            <option value="">Select range</option>
+            <option value="under-50k">Under ₹50,000</option>
+            <option value="50k-2l">₹50,000 – ₹2,00,000</option>
+            <option value="2l-5l">₹2,00,000 – ₹5,00,000</option>
+            <option value="5l+">₹5,00,000+</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="q-message">Project details *</label>
+        <textarea id="q-message" name="message" required placeholder="Describe your project, goals, and timeline..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Submit Request</button>
+    </form>
+  </div>
+</div>
+
+<!-- CHATBOT -->
+<div id="chatbot-widget" style="display:none;" aria-label="Chat with Henosis">
+  <div id="chatbot-window">
+    <div id="chatbot-header">
+      <div class="chatbot-header-info">
+        <div class="chatbot-dot"></div>
+        <div>
+          <h4 id="chatbot-name">Henosis</h4>
+          <span>Online — ask me anything</span>
+        </div>
+      </div>
+      <button id="chatbot-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div id="chatbot-messages">
+      <div class="chat-msg bot" id="chatbot-welcome-msg">Hello! How can I help you today?</div>
+    </div>
+    <div id="chatbot-input-area">
+      <input type="text" id="chatbot-input" placeholder="Ask me anything..." aria-label="Chat message">
+      <button id="chatbot-send">Send</button>
+    </div>
+  </div>
+  <button id="chatbot-toggle" aria-label="Open chat with Henosis">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+    </svg>
+  </button>
+</div>
+
+<script src="/assets/main.js"></script>
+</body>
+</html>
